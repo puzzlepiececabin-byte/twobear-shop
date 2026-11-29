@@ -399,8 +399,8 @@
             <h3 class="text-base font-black text-white mt-0.5">🏆 5-Tier Driver Maintenance &amp; Vehicle Ownership Ladder</h3>
           </div>
           <div class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-right">
-            <div class="text-[10px] text-slate-400">Your Demo Driver Balance</div>
-            <div id="driverPointsBalance" class="text-sm font-black text-amber-400">1,150 pts ($230.00 Reserve)</div>
+            <div class="text-[10px] text-slate-400">Driver Reward Balance</div>
+            <div id="driverPointsBalance" class="text-sm font-black text-amber-400">0 pts ($0.00 Reserve)</div>
           </div>
         </div>
 
@@ -501,7 +501,6 @@
             <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase">Admin &amp; Dispatch Console</span>
             <h2 class="text-base font-black text-white mt-0.5">Hub Schedule, Payment Verification &amp; Reward Pricer</h2>
           </div>
-          <button onclick="resetDemoData()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Reset Demo Board</button>
         </div>
 
         <!-- HUB SCHEDULE & PAYMENT HANDLES -->
@@ -698,23 +697,15 @@
         categoryLabel: 'Home & General',
         title: 'Board #TB-101 — Target / Home Goods Overstock',
         msrp: '$2,400+ ($120+/block avg)',
-        blocks: Array.from({ length: 20 }, (_, i) => {
-          const num = i + 1;
-          if (num <= 14) {
-            const cities = ['Fort Hall', 'Pocatello', 'Chubbuck', 'Blackfoot'];
-            const city = cities[i % cities.length];
-            return {
-              num,
-              status: 'PAID',
-              buyer: `Local Buyer #${num}`,
-              phone: `(208) 555-01${String(num).padStart(2, '0')}`,
-              fulfillment: num % 4 === 0 ? 'pickup' : 'delivery',
-              address: num % 4 === 0 ? 'Fort Hall Hub Pickup' : `${100 + num * 12} Main St, ${city}, ID`,
-              memo: `TB-101-B${String(num).padStart(2, '0')}`
-            };
-          }
-          return { num, status: 'OPEN', buyer: '', phone: '', fulfillment: 'delivery', address: '', memo: '' };
-        })
+        blocks: Array.from({ length: 20 }, (_, i) => ({
+          num: i + 1,
+          status: 'OPEN',
+          buyer: '',
+          phone: '',
+          fulfillment: 'delivery',
+          address: '',
+          memo: ''
+        }))
       },
       {
         id: 'TB-102',
@@ -722,21 +713,15 @@
         categoryLabel: 'Tools & Garage',
         title: 'Board #TB-102 — Home Depot / Milwaukee & Ryobi Mix',
         msrp: '$2,950+ ($147+/block avg)',
-        blocks: Array.from({ length: 20 }, (_, i) => {
-          const num = i + 1;
-          if (num <= 9) {
-            return {
-              num,
-              status: 'PAID',
-              buyer: `Shop Buyer #${num}`,
-              phone: `(208) 555-02${String(num).padStart(2, '0')}`,
-              fulfillment: 'delivery',
-              address: `${220 + num * 9} Yellowstone Ave, Pocatello, ID`,
-              memo: `TB-102-B${String(num).padStart(2, '0')}`
-            };
-          }
-          return { num, status: 'OPEN', buyer: '', phone: '', fulfillment: 'delivery', address: '', memo: '' };
-        })
+        blocks: Array.from({ length: 20 }, (_, i) => ({
+          num: i + 1,
+          status: 'OPEN',
+          buyer: '',
+          phone: '',
+          fulfillment: 'delivery',
+          address: '',
+          memo: ''
+        }))
       },
       {
         id: 'TB-103',
@@ -744,44 +729,31 @@
         categoryLabel: 'Electronics & Small App',
         title: 'Board #TB-103 — Best Buy / Kitchen & Smart Tech',
         msrp: '$2,650+ ($132+/block avg)',
-        blocks: Array.from({ length: 20 }, (_, i) => {
-          const num = i + 1;
-          if (num <= 17) {
-            return {
-              num,
-              status: 'PAID',
-              buyer: `Tech Buyer #${num}`,
-              phone: `(208) 555-03${String(num).padStart(2, '0')}`,
-              fulfillment: 'delivery',
-              address: `${410 + num * 7} Bridge St, Blackfoot, ID`,
-              memo: `TB-103-B${String(num).padStart(2, '0')}`
-            };
-          }
-          return { num, status: 'OPEN', buyer: '', phone: '', fulfillment: 'delivery', address: '', memo: '' };
-        })
+        blocks: Array.from({ length: 20 }, (_, i) => ({
+          num: i + 1,
+          status: 'OPEN',
+          buyer: '',
+          phone: '',
+          fulfillment: 'delivery',
+          address: '',
+          memo: ''
+        }))
       }
     ];
 
-    let state = JSON.parse(localStorage.getItem('twoBearStateV5')) || {
+    let state = JSON.parse(localStorage.getItem('twoBearStateV6')) || {
       pallets: defaultPallets,
       activePalletId: 'TB-101',
       activeCategory: 'all',
       selectedBlockNum: null,
       watchUser: null,
-      driverSuggestions: [
-        { idea: 'Alternator & Cold-Crank Battery Shop Voucher ($400)', votes: 4 }
-      ],
+      driverSuggestions: [],
       cityLeads: [],
       breakdowns: []
     };
 
     function saveState() {
-      localStorage.setItem('twoBearStateV5', JSON.stringify(state));
-    }
-
-    function resetDemoData() {
-      localStorage.removeItem('twoBearStateV5');
-      location.reload();
+      localStorage.setItem('twoBearStateV6', JSON.stringify(state));
     }
 
     function switchTab(tab) {
